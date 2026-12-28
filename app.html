@@ -302,6 +302,30 @@ function installApp(){if(!DEFER)return;DEFER.prompt();DEFER=null;render()}
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 /* ===== FIN DU BLOC ===== */
 
+/* ===== MANAGER PRO : actions proposées par l'assistant ===== */
+const dOk=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||"")?v:"";
+const trouverP=v=>S.projects.find(p=>String(p.id)==String(v)||p.name.toLowerCase()==String(v||"").toLowerCase());
+function decrire(a){const t=S.tasks.find(x=>String(x.id)==String(a.id)),p=trouverP(a.type=="modifier_projet"?a.id:a.projet);
+ const det=[a.nom,a.titre,a.budget!==undefined?"budget "+a.budget:"",a.debut?"début "+a.debut:"",a.fin?"fin "+a.fin:"",a.echeance?"échéance "+a.echeance:"",a.responsable?"responsable "+a.responsable:"",a.statut!==undefined?"statut "+ST[a.statut]:"",a.avancement!==undefined?a.avancement+" %":""].filter(Boolean).join(", ");
+ return({creer_projet:"Créer le projet",creer_tache:"Ajouter la tâche"+(p?" dans « "+p.name+" »":a.projet?" dans « "+a.projet+" »":""),modifier_tache:"Modifier la tâche « "+(t?t.title:"?")+" »",modifier_projet:"Modifier le projet « "+(p?p.name:"?")+" »"}[a.type]||"Action inconnue")+" : "+det}
+function appliquer(liste){let ok=0;
+ for(const a of liste.slice(0,30)){
+  if(a.type=="creer_projet"&&a.nom&&!trouverP(a.nom)){if(!isPro()&&S.projects.length>=LIMITE_GRATUIT)continue;S.projects.push({id:nid(),name:String(a.nom).slice(0,100),budget:+a.budget||0,deadline:dOk(a.echeance)});ok++}
+  else if(a.type=="creer_tache"&&a.titre){const p=trouverP(a.projet);if(!p)continue;const debut=dOk(a.debut)||iso(0),fin=dOk(a.fin)||iso(7);
+   S.tasks.push({id:nid(),pid:p.id,tid:0,title:String(a.titre).slice(0,150),desc:String(a.description||""),status:0,prio:1,start:debut<fin?debut:fin,end:fin,progress:0,assignee:String(a.responsable||""),budget:+a.budget||0,cost:0,log:[]});ok++}
+  else if(a.type=="modifier_tache"){const t=S.tasks.find(x=>String(x.id)==String(a.id));if(!t)continue;
+   if(a.titre)t.title=String(a.titre).slice(0,150);if(dOk(a.debut))t.start=a.debut;if(dOk(a.fin))t.end=a.fin;if(t.start>t.end)t.start=t.end;
+   if(a.responsable!==undefined)t.assignee=String(a.responsable);if([0,1,2].includes(a.statut))t.status=a.statut;
+   if(a.avancement!==undefined)t.progress=Math.max(0,Math.min(100,+a.avancement||0));if(a.statut==2)t.progress=100;ok++}
+  else if(a.type=="modifier_projet"){const p=trouverP(a.id);if(!p)continue;if(a.nom)p.name=String(a.nom).slice(0,100);if(a.budget!==undefined)p.budget=+a.budget||0;if(dOk(a.echeance))p.deadline=a.echeance;ok++}}
+ if(ok){save();render()}return ok}
+function proposer(liste,zone){const boite=document.createElement("div"),titre=document.createElement("p"),oui=document.createElement("button"),non=document.createElement("button"),qui=USER&&USER.id;
+ titre.textContent=liste.slice(0,30).map(a=>"• "+decrire(a)).join("\n");oui.className="b";oui.textContent="Appliquer";non.className="g";non.textContent="Ignorer";boite.append(titre,oui,non);zone.appendChild(boite);
+ non.onclick=()=>boite.remove();
+ oui.onclick=()=>{if((USER&&USER.id)!==qui)return boite.remove();const avant=JSON.stringify(S),n=appliquer(liste);titre.textContent=n+" changement(s) appliqué(s) sur "+Math.min(liste.length,30)+".";oui.remove();non.textContent="Annuler";
+  non.onclick=()=>{S=JSON.parse(avant);save();render();boite.remove();toast("Changements annulés.")}}}
+/* ===== FIN DU BLOC ===== */
+
 /* ===== MANAGER PRO : assistant intégré ===== */
 (function(){if(!sb)return;
  const css=document.createElement("style");css.textContent="#asb{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:1px solid var(--bd);padding:0;cursor:pointer;background:var(--sf);box-shadow:0 6px 18px #0004;z-index:40}#asb img{width:42px;height:42px}#asp{position:fixed;right:18px;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 36px));height:min(480px,70vh);display:none;flex-direction:column;gap:8px;padding:12px;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:14px;box-shadow:0 10px 30px #0005;z-index:40}#asp.on{display:flex}#asl{flex:1;overflow:auto}#asl p{white-space:pre-wrap;margin:6px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--bd)}#asl p.moi{background:var(--pr);color:var(--onpr);margin-left:30px}";
@@ -319,7 +343,9 @@ if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWor
   const r=await sb.functions.invoke("assistant",{body:{messages:hist.slice(-8)}});
   if(r.error){hist.pop();let d={};try{d=await r.error.context.json()}catch(x){}
    w.textContent=d.erreur||"Assistant indisponible.";if(d.limite&&!proOk())upsell("Vous avez atteint la limite de messages du jour. L’offre Pro débloque l’assistant.")}
-  else{w.textContent=r.data.texte;hist.push({role:"assistant",content:r.data.texte})}
+  else{let t=r.data.texte,acts=[];const x=t.match(/<actions>([\s\S]*?)<\/actions>/);
+   if(x){t=t.replace(x[0],"").trim();try{acts=JSON.parse(x[1].replace(/```(json)?/g,""))}catch(e){t+="\n(Proposition illisible, reformulez votre demande.)"}}
+   w.textContent=t||"Voici ce que je propose :";hist.push({role:"assistant",content:r.data.texte});if(Array.isArray(acts)&&acts.length)proposer(acts,l)}
   busy=false;l.scrollTop=l.scrollHeight};
 })();
 /* ===== FIN DU BLOC ===== */
