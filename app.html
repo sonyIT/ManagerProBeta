@@ -7,6 +7,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<script src="config.js"></script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#edf2f0;--sf:#fff;--tx:#0a1411;--mt:#3f4f4a;--bd:#bccac5;--pr:#0a6652;--onpr:#fff;--prt:#064a3b;--pr2:#d3ece4;--ok:#0a6652;--ko:#b3261e;--wn:#8f5200;--nv:#0f1d1a;--nt:#f3f8f6}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1110;--sf:#131c19;--tx:#f3f8f6;--mt:#b9c8c2;--bd:#374844;--pr:#3fd0ae;--onpr:#04211a;--prt:#8fe8d1;--pr2:#173b32;--ok:#4be0b8;--ko:#ff8f82;--wn:#f7bd5e;--nv:#070d0c;--nt:#f3f8f6}}
@@ -52,7 +53,32 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 6px;
 .md input,.md select,.md textarea{width:100%}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:99px;z-index:99;display:none}
 @media (max-width:760px){.app{flex-direction:column-reverse}nav{width:auto;flex-direction:row;overflow-x:auto;padding:6px}nav h3,nav .sp,nav .chip .cn{display:none}nav button{white-space:nowrap}main{padding:14px}.kb{grid-template-columns:repeat(3,230px)}}
-nav .chip{display:flex;align-items:center;gap:10px;overflow:hidden}nav .chip .cn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}select option{background:var(--sf);color:var(--tx)}a{color:var(--prt)}::placeholder{color:var(--mt);opacity:.85}.card b,.md b{color:var(--tx)}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script></head><body>
+nav .chip{display:flex;align-items:center;gap:10px;overflow:hidden}nav .chip .cn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}select option{background:var(--sf);color:var(--tx)}a{color:var(--prt)}::placeholder{color:var(--mt);opacity:.85}.card b,.md b{color:var(--tx)}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><style>/* Habillage Manager Pro */
+:root:not([data-theme="dark"]){--bd:#d5e0dc}
+nav{width:232px;background:linear-gradient(170deg,#0f6b56,#06382f);color:#fff;padding:22px 14px}
+nav h3{margin-bottom:24px}
+nav button{border-radius:10px;padding:11px 14px;font-weight:600}
+nav button:hover{background:#ffffff14}
+nav button.on{background:#ffffff24;color:#fff;box-shadow:inset 3px 0 #f4a524}
+main{padding:30px clamp(16px,3vw,40px) 100px}
+main>*{max-width:1180px}
+h1{font-size:28px;letter-spacing:-.02em;margin-bottom:22px}h2{font-size:18px;margin-top:32px}
+.kp{gap:14px}
+.k{background:var(--sf);border:1px solid var(--bd);border-top:3px solid var(--bd);border-radius:12px;padding:16px 18px}
+.k.ok{border-top-color:var(--ok)}.k.ko{border-top-color:var(--ko)}.k.wn{border-top-color:#f4a524}
+.k b{font-size:24px;font-variant-numeric:tabular-nums}
+.card{border-radius:14px;padding:20px;margin-bottom:16px}
+input,select,textarea{border-radius:10px;padding:10px 12px}textarea{width:100%;min-height:80px;margin-bottom:8px}
+button.b,button.g{border-radius:10px;padding:10px 16px;font-weight:600}
+button.g{border-color:var(--bd);background:var(--sf)}button.g:hover{border-color:var(--pr);background:var(--pr2)}button.b:hover{filter:brightness(1.1)}button.g.d{border-color:var(--ko)}
+th{border-bottom-width:2px}td{font-variant-numeric:tabular-nums}
+.tabs button.on{background:var(--pr);color:var(--onpr)}
+.col{border-radius:14px;padding:12px}.tk{border-radius:10px}
+progress{height:10px;margin-top:12px;accent-color:var(--pr)}
+.md{padding:24px;box-shadow:0 24px 60px #0006}
+@media (max-width:760px){nav{width:auto;padding:8px}nav button.on{box-shadow:inset 0 -3px #f4a524}main{padding:18px 14px 100px}.card{padding:15px}}
+</style>
+</head><body>
 <div class="app"><nav id="nav"></nav><main id="main"></main></div>
 <div id="modal"></div><div id="toast"></div>
 <script>
@@ -224,7 +250,7 @@ V.roles=()=>{const used=new Set(S.teams.flatMap(t=>t.members.map(m=>m.r))),rs=S.
 
 /* ===== MANAGER PRO : compte en ligne, offre Pro, installation ===== */
 /* À REMPLIR plus tard (voir le guide). Tant que SB_URL est vide, l’application reste en mode local, sans limite. */
-const SB_URL="https://aphjhygqxtexpcehpxwq.supabase.co",SB_KEY="sb_publishable_k00WwSoVHQVAbaVRge1FfQ_EgHhAnTv",LIEN_PAIEMENT="",LIMITE_GRATUIT=2;
+const SB_URL=(window.MP_CONFIG||{}).SB_URL||"",SB_KEY=(window.MP_CONFIG||{}).SB_KEY||"",LIEN_PAIEMENT=(window.MP_CONFIG||{}).LIEN_PAIEMENT||"",LIMITE_GRATUIT=2;
 /* Paiement. LIEN_PAIEMENT = lien carte bancaire. MOBILE_MONEY = vos numéros. WHATSAPP = numéro avec indicatif pays, chiffres seulement. */
 const PRIX_PRO="6 € par mois",WHATSAPP="",EMAIL_PARAM="";/* EMAIL_PARAM : nom du paramètre qui préremplit l’e-mail dans votre lien de paiement (Stripe : prefilled_email ; Lemon Squeezy : checkout[email]). Laissez vide si vous ne savez pas. */
 const MOBILE_MONEY=[/* {nom:"MTN Mobile Money",numero:"06 000 00 00",titulaire:"Votre nom"},{nom:"Airtel Money",numero:"05 000 00 00",titulaire:"Votre nom"} */];
@@ -241,6 +267,7 @@ async function loadCloud(){
  const a=await sb.from("abonnements").select("plan,expire").eq("organisation_id",ORG).maybeSingle();
  PLAN=a.data&&a.data.plan=="pro"&&(!a.data.expire||a.data.expire>=iso(0))?"pro":"gratuit";
  const d=await sb.from("app_state").select("data").eq("organisation_id",ORG).maybeSingle();
+ if(d.error){ORG=null;return toast("Lecture de vos données impossible. Rechargez la page.")}
  if(d.data&&d.data.data&&d.data.data.roles)S=d.data.data;else saveCloud();
  render()}
 function authUI(msg,mode){mode=mode||"in";box.innerHTML=`<div class="ov" onclick="if(event.target==this)closeAuth()"><div class="md"><div class="row" style="justify-content:space-between"><b style="font-size:18px">${mode=="up"?"Créer un compte":"Se connecter"}</b><button class="g" onclick="closeAuth()">Fermer</button></div>${(msg||!sb)?`<p class="mt">${E(msg||"Les comptes en ligne seront bientôt disponibles.")}</p>`:""}<label for="ae">E-mail</label><input id="ae" type="email" autocomplete="email"><label for="ap">Mot de passe (8 caractères minimum)</label><input id="ap" type="password" autocomplete="${mode=="up"?"new-password":"current-password"}"><div class="row" style="margin-top:14px"><button class="b" onclick="doAuth('${mode}')">${mode=="up"?"Créer mon compte":"Me connecter"}</button><button class="g" onclick="authUI('','${mode=="up"?"in":"up"}')">${mode=="up"?"J’ai déjà un compte":"Créer un compte"}</button></div><p class="mt" style="margin-top:12px"><a href="#" onclick="resetPw();return false">Mot de passe oublié ?</a></p></div></div>`}
@@ -257,7 +284,7 @@ if(sb){sb.auth.getSession().then(async r=>{const s=r.data&&r.data.session;if(s){
 /* Offre gratuite et offre Pro */
 const proOk=()=>!!sb&&PLAN=="pro";
 function goPro(){closeAuth();st="compte";go("set")}
-function upsell(msg){box.innerHTML=`<div class="ov" onclick="if(event.target==this)closeAuth()"><div class="md"><b style="font-size:18px">Offre Pro</b><p>${E(msg)}</p><ul><li>Projets illimités</li><li>Export CSV et Excel</li></ul><div class="row"><button class="b" onclick="goPro()">Passer à Pro</button><button class="g" onclick="closeAuth()">Plus tard</button></div></div></div>`}
+function upsell(msg){box.innerHTML=`<div class="ov" onclick="if(event.target==this)closeAuth()"><div class="md"><b style="font-size:18px">Offre Pro</b><p>${E(msg)}</p><ul><li>Projets illimités</li><li>Export CSV et Excel</li><li>Assistant IA sans limite quotidienne</li></ul><div class="row"><button class="b" onclick="goPro()">Passer à Pro</button><button class="g" onclick="closeAuth()">Plus tard</button></div></div></div>`}
 function payCard(){if(!USER)return authUI("Créez d’abord un compte : votre offre Pro y sera rattachée.","up");if(!LIEN_PAIEMENT){closeAuth();return toast("Le paiement n’est pas encore configuré.")}window.open(LIEN_PAIEMENT+(EMAIL_PARAM?(LIEN_PAIEMENT.includes("?")?"&":"?")+EMAIL_PARAM+"="+encodeURIComponent(USER.email):""),"_blank","noopener")}
 const ap0=addP;addP=function(){if(!isPro()&&S.projects.length>=LIMITE_GRATUIT)return upsell("L’offre gratuite est limitée à "+LIMITE_GRATUIT+" projets.");ap0()};
 const ec0=exportCSV,ex0=exportXLSX;
@@ -276,17 +303,25 @@ if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWor
 /* ===== FIN DU BLOC ===== */
 
 /* ===== MANAGER PRO : assistant intégré ===== */
-/* Collez l'adresse de votre assistant entre les guillemets. Vide = bouton masqué. */
-const ASSISTANT_URL="";
-(function(){if(!ASSISTANT_URL)return;
- const st=document.createElement("style");st.textContent="#asb{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:1px solid var(--bd);padding:0;cursor:pointer;background:var(--sf);box-shadow:0 6px 18px #0004;z-index:40;display:flex;align-items:center;justify-content:center}#asb img{width:42px;height:42px}#asp{position:fixed;right:18px;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:400px;height:min(640px,calc(100% - 120px));background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:14px;box-shadow:0 10px 34px #0005;z-index:41;display:none;flex-direction:column;overflow:hidden}#asp.on{display:flex}#asp header{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-weight:600;border-bottom:1px solid var(--bd)}#asp header button{border:0;background:none;color:inherit;font-size:24px;cursor:pointer}#asp iframe{flex:1;border:0;width:100%;background:#fff}@media (max-width:760px){#asb{bottom:calc(76px + env(safe-area-inset-bottom,0px))}#asp{inset:0;width:auto;height:auto;border-radius:0}}";
- document.head.appendChild(st);
- const b=document.createElement("button");b.id="asb";b.title="Assistant Manager Pro";b.setAttribute("aria-label","Ouvrir l’assistant");b.innerHTML='<img src="logo.svg" alt="">';
- const p=document.createElement("div");p.id="asp";p.innerHTML='<header><span>Assistant Manager Pro</span><button aria-label="Fermer">×</button></header>';
- let f=null;
- b.onclick=()=>{p.classList.toggle("on");if(p.classList.contains("on")&&!f){f=document.createElement("iframe");f.src=ASSISTANT_URL;f.title="Assistant Manager Pro";f.allow="clipboard-write";p.appendChild(f)}};
- p.querySelector("button").onclick=()=>p.classList.remove("on");
- document.body.appendChild(b);document.body.appendChild(p)})();
+(function(){if(!sb)return;
+ const css=document.createElement("style");css.textContent="#asb{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:1px solid var(--bd);padding:0;cursor:pointer;background:var(--sf);box-shadow:0 6px 18px #0004;z-index:40}#asb img{width:42px;height:42px}#asp{position:fixed;right:18px;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 36px));height:min(480px,70vh);display:none;flex-direction:column;gap:8px;padding:12px;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:14px;box-shadow:0 10px 30px #0005;z-index:40}#asp.on{display:flex}#asl{flex:1;overflow:auto}#asl p{white-space:pre-wrap;margin:6px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--bd)}#asl p.moi{background:var(--pr);color:var(--onpr);margin-left:30px}";
+ document.head.appendChild(css);
+ const b=document.createElement("button");b.id="asb";b.setAttribute("aria-label","Ouvrir l’assistant");b.innerHTML='<img src="logo.svg" alt="">';
+ const p=document.createElement("div");p.id="asp";p.innerHTML='<b>Assistant Manager Pro</b><div id="asl" aria-live="polite"></div><form class="row"><input aria-label="Votre question" placeholder="Votre question…" maxlength="2000" style="flex:1"><button class="b">Envoyer</button></form>';
+ document.body.append(b,p);
+ const l=p.querySelector("#asl"),f=p.querySelector("form"),i=f.querySelector("input");let hist=[],busy=false,qui=null;
+ const add=(t,c)=>{const e=document.createElement("p");e.className=c||"";e.textContent=t;l.appendChild(e);l.scrollTop=l.scrollHeight;return e};
+ const reset=()=>{const u=USER?USER.id:null;if(u!==qui){qui=u;hist=[];l.textContent=""}};
+ sb.auth.onAuthStateChange((ev,s)=>{if(!s){hist=[];l.textContent="";qui=null;p.classList.remove("on")}});
+ b.onclick=()=>{if(!USER)return authUI("Connectez-vous pour utiliser l’assistant.","in");reset();p.classList.toggle("on")};
+ f.onsubmit=async e=>{e.preventDefault();const q=i.value.trim();if(!q||busy)return;busy=true;reset();i.value="";add(q,"moi");const w=add("…");
+  hist.push({role:"user",content:q});
+  const r=await sb.functions.invoke("assistant",{body:{messages:hist.slice(-8)}});
+  if(r.error){hist.pop();let d={};try{d=await r.error.context.json()}catch(x){}
+   w.textContent=d.erreur||"Assistant indisponible.";if(d.limite&&!proOk())upsell("Vous avez atteint la limite de messages du jour. L’offre Pro débloque l’assistant.")}
+  else{w.textContent=r.data.texte;hist.push({role:"assistant",content:r.data.texte})}
+  busy=false;l.scrollTop=l.scrollHeight};
+})();
 /* ===== FIN DU BLOC ===== */
 
 /* ===== MANAGER PRO : paramètres et apparence ===== */
@@ -376,6 +411,62 @@ V.set=()=>`<h1>Paramètres</h1><div class="tabs">${[["profil","Profil"]].concat(
 function render(){const it=[["dash","Tableau de bord"],["fin","Finances"],["proj","Projets"],["team","Équipes"]];
  $("#nav").innerHTML=`<h3 style="display:flex;align-items:center;gap:10px"><img src="logo.svg" width="38" height="38" alt="">Manager Pro</h3>`+it.map(([k,l])=>`<button class="${view==k?"on":""}" onclick="go('${k}')">${l}</button>`).join("")+`<span class="sp"></span><button class="chip" onclick="st='profil';go('set')" aria-label="Mon profil">${avatar(32)}<span class="cn">${E(PROFIL.nom||(USER?USER.email:"Mon profil"))}</span></button><button class="${view=="set"?"on":""}" onclick="go('set')">Paramètres</button>`;
  $("#main").innerHTML=V[view]();modal()}
+
+/* ===== MANAGER PRO : échéances, rappels, idées, suivi ===== */
+let fs="cours",ip=0;
+const jr=d=>day(d)-day(iso(0)), fd=d=>d?d.split("-").reverse().join("/"):"sans date", Q=v=>E(JSON.stringify(v));
+const ideas=()=>S.ideas||(S.ideas=[]);
+function etat(p){const t=S.tasks.filter(x=>x.pid==p.id),done=t.length>0&&t.every(x=>x.status==2),
+ pct=t.length?Math.round(sum(t,x=>x.status==2?100:+x.progress||0)/t.length):0,end=p.deadline||t.map(x=>x.end).sort().pop()||"";
+ return{pct,end,k:done?"fini":end&&end<iso(0)?"retard":"cours"}}
+const etatT=t=>t.status==2?"fini":t.end<iso(0)?"retard":"cours";
+const quand=d=>{const n=jr(d);return n<0?"en retard de "+(-n)+" j":n==0?"aujourd’hui":"dans "+n+" j"};
+function alertes(){const a=[];
+ S.projects.forEach(p=>{const e=etat(p);if(e.k=="fini")a.push({id:"f"+p.id,m:"Projet « "+p.name+" » terminé",p:p.id});
+  else{if(e.end&&jr(e.end)<=7)a.push({id:"p"+p.id,m:"Projet « "+p.name+" » ("+e.pct+" %) : fin "+quand(e.end),p:p.id});
+   if(e.pct>=50)a.push({id:"m"+p.id,m:"Projet « "+p.name+" » : plus de 50 % réalisé",p:p.id})}});
+ S.tasks.forEach(t=>{if(t.status<2&&t.end&&jr(t.end)<=(t.rem??2))a.push({id:"t"+t.id,m:"Tâche « "+t.title+" »"+(t.assignee?" ("+t.assignee+")":"")+" : "+quand(t.end),t:t.id})});
+ return a}
+const ligne=(txt,info,clic)=>`<button class="g" style="display:flex;width:100%;justify-content:space-between;gap:10px;margin:4px 0;text-align:left" onclick="${clic}"><span>${E(txt)}</span><span>${E(info)}</span></button>`;
+const voirP=id=>`cp=${Q(id)};go('proj')`;
+function setFs(k){fs=k;render()}
+function suivi(){const al=alertes(),ps=S.projects.map(p=>[p,etat(p)]).filter(x=>x[1].k==fs),ts=S.tasks.filter(t=>etatT(t)==fs).sort((a,b)=>a.end.localeCompare(b.end));
+ return`<h2>Rappels</h2><div class="card">${al.map(a=>ligne(a.m,"Ouvrir",a.t!==undefined?`openT(${Q(a.t)})`:voirP(a.p))).join("")||`<p class="mt">Rien à signaler.</p>`}${window.Notification&&Notification.permission=="default"?`<button class="b" onclick="activerNotifs()">Activer les notifications</button>`:""}</div>
+ <h2>Suivi</h2><div class="tabs">${[["cours","En cours"],["retard","En retard"],["fini","Terminés"]].map(([k,l])=>`<button class="${fs==k?"on":""}" onclick="setFs('${k}')">${l} (${S.tasks.filter(t=>etatT(t)==k).length} tâches)</button>`).join("")}</div>
+ <div class="card"><b>Projets</b>${ps.map(([p,e])=>ligne(p.name,e.pct+" % · "+fd(e.end),voirP(p.id))).join("")||`<p class="mt">Aucun.</p>`}</div>
+ <div class="card"><b>Tâches</b>${ts.map(t=>ligne(t.title,(t.assignee||"non assignée")+" · "+fd(t.end),`openT(${Q(t.id)})`)).join("")||`<p class="mt">Aucune.</p>`}</div>`}
+function setDl(v){const p=S.projects.find(x=>x.id==cp);if(!p)return;p.deadline=v;save();render();notifier()}
+function echeance(){const p=S.projects.find(x=>x.id==cp);if(!p)return"";const e=etat(p);
+ return`<div class="card"><div class="row"><label for="dl">Échéance du projet</label><input id="dl" type="date" value="${E(p.deadline||"")}" onchange="setDl(this.value)" style="width:auto"><span>${e.pct} % réalisé${e.end&&e.k!="fini"?" · fin "+quand(e.end):""}</span></div><progress max="100" value="${e.pct}" style="width:100%"></progress></div>`}
+const gens=()=>[...new Set(S.teams.flatMap(t=>t.members.map(m=>m.n)).concat(S.tasks.map(t=>t.assignee)).filter(Boolean))];
+function addTQ(){const pid=S.projects.find(p=>p.id==$("#qp").value).id,title=$("#qt").value.trim(),who=$("#qw").value.trim(),end=$("#qd").value;
+ if(!title||!end)return toast("Indiquez le titre et l’échéance.");
+ const tm=S.teams.find(t=>t.pid==pid&&t.members.some(m=>m.n==who));
+ S.tasks.push({id:nid(),pid,tid:tm?tm.id:0,title,desc:"",status:0,prio:1,start:end<iso(0)?end:iso(0),end,progress:0,assignee:who,budget:0,cost:0,log:[]});save();render();notifier()}
+function setSt(id,v){const t=S.tasks.find(x=>x.id==id);t.status=+v;if(t.status==2)t.progress=100;save();render();notifier()}
+function setRem(id,v){S.tasks.find(x=>x.id==id).rem=+v;save();render()}
+function parPersonne(){return`<h2>Tâches par personne</h2><div class="card"><div class="row"><select id="qp" aria-label="Projet">${pOpts(cp)}</select><input id="qt" placeholder="Nouvelle tâche"><input id="qw" list="qg" placeholder="Responsable"><datalist id="qg">${gens().map(n=>`<option value="${E(n)}">`).join("")}</datalist><input id="qd" type="date" aria-label="Échéance" style="width:auto"><button class="b" onclick="addTQ()">Ajouter la tâche</button></div></div>`+
+ gens().concat("").map(n=>{const ts=S.tasks.filter(t=>(t.assignee||"")==n&&(!tf||t.pid==tf)).sort((a,b)=>a.end.localeCompare(b.end));if(!ts.length)return"";
+  return`<div class="card"><b>${E(n||"Non assignées")}</b>${ts.map(t=>`<div class="row" style="margin:6px 0"><button class="g" style="flex:1;text-align:left" onclick="openT(${Q(t.id)})">${E(t.title)} · ${fd(t.end)}${etatT(t)=="retard"?" · en retard":""}</button><select aria-label="Statut" style="width:auto" onchange="setSt(${Q(t.id)},this.value)">${opt(ST.map((s,i)=>[i,s]),t.status)}</select><select aria-label="Rappel" style="width:auto" onchange="setRem(${Q(t.id)},this.value)">${opt([[0,"Rappel : le jour même"],[1,"Rappel : 1 j avant"],[2,"Rappel : 2 j avant"],[7,"Rappel : 7 j avant"]],t.rem??2)}</select></div>`).join("")}</div>`}).join("")}
+function addIdea(){const x=$("#it").value.trim(),a=$("#ia").value.trim();if(!x)return toast("Écrivez une idée.");ideas().unshift({id:nid(),text:x,author:a||PROFIL.nom||"Anonyme",pid:ip,votes:0,date:iso(0)});save();render()}
+function voteI(id){ideas().find(i=>i.id==id).votes++;save();render()}
+function delI(id){S.ideas=ideas().filter(i=>i.id!=id);save();render()}
+function ideaTask(id){const i=ideas().find(x=>x.id==id),p=S.projects.find(x=>x.id==i.pid)||S.projects[0];if(!p)return toast("Créez d’abord un projet.");
+ S.tasks.push({id:nid(),pid:p.id,tid:0,title:i.text.slice(0,80),desc:i.text,status:0,prio:1,start:iso(0),end:iso(7),progress:0,assignee:"",budget:0,cost:0,log:[]});save();toast("Tâche créée, échéance dans 7 jours.")}
+V.ideas=()=>`<h1>Brainstorming</h1><div class="card"><textarea id="it" maxlength="500" placeholder="Votre idée…" aria-label="Idée"></textarea><div class="row"><input id="ia" placeholder="Proposée par" list="ig"><datalist id="ig">${gens().map(n=>`<option value="${E(n)}">`).join("")}</datalist><select aria-label="Projet" onchange="ip=this.value">${opt([[0,"Général"]].concat(S.projects.map(p=>[p.id,p.name])),ip)}</select><button class="b" onclick="addIdea()">Ajouter</button></div></div>`+
+ [...ideas()].sort((a,b)=>b.votes-a.votes).map(i=>`<div class="card"><p style="margin:0 0 8px;white-space:pre-wrap">${E(i.text)}</p><div class="row"><span class="mt">${E(i.author)} · ${fd(i.date)} · ${E((S.projects.find(p=>p.id==i.pid)||{name:"Général"}).name)}</span><button class="g" onclick="voteI(${Q(i.id)})">+1 (${+i.votes||0})</button><button class="g" onclick="ideaTask(${Q(i.id)})">En faire une tâche</button><button class="g d" onclick="delI(${Q(i.id)})">Supprimer</button></div></div>`).join("");
+async function notifier(){if(!window.Notification||Notification.permission!="granted")return;let vu={};try{vu=JSON.parse(localStorage.getItem("gp_notif"))||{}}catch(e){}
+ const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
+ for(const a of alertes()){if(vu[a.id]==iso(0))continue;vu[a.id]=iso(0);try{const o={body:a.m,icon:"icon-192.png",tag:a.id};reg?await reg.showNotification("Manager Pro",o):new Notification("Manager Pro",o)}catch(e){}}
+ try{localStorage.setItem("gp_notif",JSON.stringify(vu))}catch(e){}}
+async function activerNotifs(){await Notification.requestPermission();render();notifier()}
+const dS=V.dash,pS=V.proj,tS=V.team,rS=render;
+V.dash=()=>dS()+(S.projects.length?suivi():"");
+V.proj=()=>(S.projects.length?echeance():"")+pS();
+V.team=()=>tS()+(S.projects.length?parPersonne():"");
+render=function(){rS();const sp=document.querySelector("#nav .sp");if(sp){const b=document.createElement("button");b.textContent="Idées";b.className=view=="ideas"?"on":"";b.onclick=()=>go("ideas");sp.before(b)}};
+setTimeout(notifier,3000);setInterval(notifier,36e5);
+/* ===== FIN DU BLOC ===== */
 
 render();
 </script></body></html>
