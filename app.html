@@ -84,6 +84,21 @@ html:root,html:root:not([data-theme="dark"]){--pr:#1d46ad;--onpr:#fff;--pr2:#dfe
 html:root[data-theme="dark"]{--pr:#8fb0ff;--onpr:#08122b;--pr2:#1c2d55;--bg:#0a1122;--sf:#111b33;--bd:#2b3a60}
 nav{background:linear-gradient(170deg,#173a7a,#081226)}nav button.on{box-shadow:inset 3px 0 #e0a93b}
 </style>
+
+<style>/* Manager Pro — finition premium, styles uniquement */
+:root,html:root:not([data-theme="dark"]){--bg:#f5f7fc;--sf:#fff;--tx:#081226;--mt:#52617d;--bd:#d8e0ef;--pr:#1d46ad;--onpr:#fff;--prt:#173a7a;--pr2:#e5ebfb;--nv:#081226;--nt:#f5f7fc;--ok:#177a56;--ko:#b3261e;--wn:#9a6700}
+@media(prefers-color-scheme:dark){html:root:not([data-theme="light"]){--bg:#091226;--sf:#111d36;--tx:#f5f7fc;--mt:#b8c4dc;--bd:#2b3a60;--pr:#7399ff;--onpr:#081226;--prt:#9db8ff;--pr2:#1c2d55;--nv:#060d1d;--nt:#f5f7fc}}
+html:root[data-theme="dark"]{--bg:#091226;--sf:#111d36;--tx:#f5f7fc;--mt:#b8c4dc;--bd:#2b3a60;--pr:#7399ff;--onpr:#081226;--prt:#9db8ff;--pr2:#1c2d55;--nv:#060d1d;--nt:#f5f7fc}
+body{background:var(--bg);letter-spacing:-.005em}nav{background:linear-gradient(165deg,#102b63 0%,#081226 65%);border-right:1px solid #ffffff12;box-shadow:12px 0 35px #0812260b}nav h3{letter-spacing:-.04em;font-size:19px}nav button{transition:background .18s,transform .18s}nav button:hover{transform:translateX(2px);background:#ffffff12}nav button.on{background:linear-gradient(100deg,#1d46ad,#234fc0);box-shadow:inset 3px 0 #e0a93b,0 8px 18px #1d46ad28}
+main{background:radial-gradient(ellipse at 95% 0,#1d46ad0c,transparent 32%),var(--bg)}h1{letter-spacing:-.045em;font-size:clamp(25px,3vw,34px)}h2{letter-spacing:-.025em}
+.card{border:1px solid var(--bd);border-radius:16px;box-shadow:0 8px 26px #08122608;transition:border-color .2s,box-shadow .2s}.card:hover{border-color:#1d46ad38;box-shadow:0 12px 32px #0812260c}
+.k{border-top:0;border-left:3px solid var(--bd);background:linear-gradient(145deg,var(--sf),var(--bg));border-radius:12px;padding:16px}.k.ok{border-left-color:var(--ok)}.k.ko{border-left-color:var(--ko)}.k.wn{border-left-color:#e0a93b}.k b{letter-spacing:-.035em}
+input,select,textarea{border-color:var(--bd);transition:border-color .18s,box-shadow .18s}input:focus,select:focus,textarea:focus{border-color:var(--pr);box-shadow:0 0 0 3px #1d46ad18}
+button.b{background:linear-gradient(120deg,#1d46ad,#244fc0);box-shadow:0 5px 15px #1d46ad20}button.b,button.g{transition:transform .16s,box-shadow .16s,background .16s}button.b:hover,button.g:hover{transform:translateY(-1px)}
+.tag{background:var(--pr2);color:var(--prt)}.tabs button.on{background:var(--pr);color:#fff}.col{border:1px solid var(--bd)}.tk{box-shadow:0 3px 12px #08122608}.gt{border-radius:14px}progress{accent-color:#e0a93b}
+@media(max-width:760px){nav{background:linear-gradient(90deg,#081226,#102b63);border-top:1px solid #ffffff16}nav button{font-size:12px;padding:8px 10px}main{padding:18px 13px 100px}.kp{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.k{padding:12px}.k b{font-size:20px}.card{padding:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style>
 </head><body>
 <div class="app"><nav id="nav"></nav><main id="main"></main></div>
 <div id="modal"></div><div id="toast"></div>

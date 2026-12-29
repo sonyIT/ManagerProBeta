@@ -1,0 +1,119 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Découvrez Manager Pro · Projets, argent et équipe au même endroit</title>
+<meta name="description" content="Manager Pro aide les entrepreneurs, associations et équipes à suivre projets, finances et personnel depuis un navigateur.">
+<meta property="og:title" content="Découvrez Manager Pro"><meta property="og:image" content="https://sonyit.github.io/ManagerProBeta/og-image.png">
+<link rel="icon" href="logo.svg"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--f:#081226;--v:#173a7a;--m:#f0c46a;--o:#e0a93b;--c:#f5f7fc;--g:#b8c4dc}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--f);color:var(--c);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+.w{max-width:1100px;margin:auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-weight:800}
+header span{display:flex;gap:10px;align-items:center}
+.btn{display:inline-block;background:var(--o);color:#2b1a00;font-weight:800;text-decoration:none;padding:13px 24px;border-radius:12px;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}.btn.l{background:none;color:var(--c);border:1px solid #ffffff55}
+h1{font-size:clamp(36px,6.5vw,70px);line-height:1.05;letter-spacing:-.03em}h1 em{color:var(--m);font-style:normal}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.15;margin-bottom:14px}p{color:var(--g)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:50px 0 80px}
+.hero p{margin:20px 0 28px;font-size:19px}.row{display:flex;flex-wrap:wrap;gap:12px}
+.scene{perspective:1100px;position:relative;min-height:380px}
+.rig{transform-style:preserve-3d;transform:rotateY(-18deg) rotateX(8deg);transition:transform .25s}
+.ecran{background:#0f1c38;border:1px solid #ffffff26;border-radius:18px;padding:18px;box-shadow:0 40px 70px #0009}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.k{background:#ffffff0d;border-radius:10px;padding:10px;font-size:13px;color:var(--g)}.k b{display:block;font-size:21px;color:var(--m)}
+.bars{display:flex;gap:10px;align-items:flex-end;height:110px;margin-top:14px}.bars i{flex:1;background:linear-gradient(var(--m),var(--v));border-radius:6px 6px 0 0;animation:monte 2.6s ease-in-out infinite alternate}
+.flot{position:absolute;background:var(--c);color:var(--f);font-size:14px;font-weight:600;border-radius:12px;padding:10px 14px;box-shadow:0 18px 30px #0008;animation:flot 4s ease-in-out infinite alternate}
+@keyframes monte{from{transform:scaleY(.55);transform-origin:bottom}}
+@keyframes flot{from{translate:0 -8px}to{translate:0 10px}}
+section{padding:70px 0}
+.demo{display:grid;grid-template-columns:260px 1fr;gap:24px;margin-top:30px}
+.demo button{display:block;width:100%;text-align:left;font:600 16px Manrope,sans-serif;color:var(--g);background:none;border:0;border-left:3px solid #ffffff22;padding:14px;cursor:pointer}
+.demo button.on{color:var(--c);border-color:var(--o);background:#ffffff0d}
+#vue{min-height:300px}#vue h3{margin-bottom:12px}
+.li{display:flex;justify-content:space-between;gap:10px;background:#ffffff0d;border-radius:10px;padding:12px;margin:8px 0;animation:entre .5s both}
+@keyframes entre{from{opacity:0;transform:translateX(30px)}}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:30px;perspective:1000px}
+.c{background:linear-gradient(160deg,#2451c455,#ffffff08);border:1px solid #ffffff1f;border-radius:18px;padding:24px;transition:transform .2s}
+.c h3{margin-bottom:8px}.ico{font-size:38px;display:block;margin-bottom:10px}
+.prix{font-size:40px;font-weight:800;color:var(--c)}ul{padding-left:20px;margin:12px 0 22px;color:var(--g)}
+.fin{text-align:center;background:var(--v);border-radius:24px;padding:56px 20px}.fin p{color:var(--c);margin:10px 0 24px}
+footer{padding:30px 0;font-size:14px;color:var(--g)}footer a{color:var(--m)}
+.rev{opacity:0;transform:translateY(40px);transition:.7s}.rev.vu{opacity:1;transform:none}
+@media(max-width:800px){.hero,.demo{grid-template-columns:1fr}.rig{transform:none}.flot{display:none}.scene{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:linear-gradient(90deg,#081226f2 30%,#08122699),url(photo-equipe.jpg) center/cover,radial-gradient(circle at 75% 30%,#2451c4,transparent 60%)}
+.ph{position:relative;height:380px;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#2451c4,#0b1830);display:flex;align-items:flex-end}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.ph:hover img,.ph:hover video{transform:scale(1.06)}
+.ph div{position:relative;width:100%;padding:60px 20px 20px;background:linear-gradient(transparent,#081226ee)}
+
+/* Refonte premium Manager Pro — couche visuelle uniquement */
+:root{--f:#081226;--v:#1d46ad;--m:#e0a93b;--o:#e0a93b;--c:#f5f7fc;--g:#b8c4dc}
+body{background:radial-gradient(ellipse at 80% 0,#173a7a55,transparent 35%),var(--f)}
+header{position:relative;z-index:2;padding:22px 0}header span{letter-spacing:-.03em}
+.btn{border-radius:999px;box-shadow:0 8px 24px #e0a93b22}.btn.l{border-color:#ffffff38;background:#ffffff08;backdrop-filter:blur(8px)}
+.hero{gap:clamp(25px,5vw,70px);padding:70px 0 100px}.hero h1{max-width:680px}.hero p{max-width:620px;color:#d2dbee}
+.hero::before{background:linear-gradient(90deg,#081226f8 15%,#081226d9 42%,#08122655 100%),url(photo-equipe.jpg) center/cover,radial-gradient(circle at 75% 30%,#2451c4,transparent 60%);opacity:.95}
+.scene{min-height:410px;display:flex;align-items:center}.scene:before{content:"";position:absolute;inset:0;border-radius:24px;background:url(photo-dashboard.jpg) center/cover;opacity:.36;filter:saturate(1.15);transform:translateZ(-20px)}
+.rig{position:relative;z-index:1;transform:rotateY(-9deg) rotateX(4deg);transition:transform .35s}.scene:hover .rig{transform:rotateY(-3deg) rotateX(1deg) translateY(-4px)}
+.ecran{background:#09152be8;border:1px solid #8fb0ff44;backdrop-filter:blur(14px);box-shadow:0 32px 80px #0008,0 0 35px #1d46ad33}
+.k{background:linear-gradient(145deg,#ffffff12,#ffffff05);border:1px solid #ffffff12}.bars i{box-shadow:0 0 16px #1d46ad55}
+section{padding:85px 0}.g3{gap:22px}.c,.ph{border-radius:22px;border:1px solid #ffffff20;box-shadow:0 18px 40px #0002}.c{background:linear-gradient(145deg,#14254a,#0d1830);transition:transform .25s,border-color .25s,box-shadow .25s}.c:hover{transform:translateY(-5px);border-color:#e0a93b66;box-shadow:0 25px 50px #0004}.ph{height:410px}.ph img,.ph video{object-position:center 30%}.ph div{padding:70px 22px 24px}.demo{gap:28px}.demo button{border-radius:0 12px 12px 0}.demo button.on{background:linear-gradient(90deg,#1d46ad44,#ffffff08)}
+.fin{background:linear-gradient(120deg,#1d46ad,#081226);border:1px solid #ffffff20;box-shadow:0 25px 65px #0004}.prix{color:#f5f7fc}
+@media(max-width:800px){.hero{padding:42px 0 65px}.scene{min-height:320px}.rig{transform:none}.ph{height:340px}section{padding:58px 0}.hero::before{background:linear-gradient(90deg,#081226ed,#081226aa),url(photo-equipe.jpg) center/cover}}
+@media(prefers-reduced-motion:reduce){.c,.ph img,.rig{transition:none!important}}
+
+</style></head><body><div class="w">
+<header><span><img src="logo.svg" width="40" height="40" alt="">Manager Pro <small style="color:var(--o)">BÊTA</small></span><a class="btn l" href="app.html">Ouvrir l’application</a></header>
+
+<div class="hero">
+ <div><h1>Vos projets, votre argent, votre équipe. <em>Un seul endroit.</em></h1>
+ <p>Commerçant, entrepreneur, association ou chef de chantier : suivez ce qui avance, ce qui coûte et qui fait quoi, depuis votre téléphone ou votre ordinateur.</p>
+ <div class="row"><a class="btn" href="app.html">Essayer gratuitement</a><a class="btn l" href="#demo">▶ Voir la démonstration</a></div></div>
+ <div class="scene" id="scene"><div class="rig" id="rig"><div class="ecran"><b>Tableau de bord <small style="color:var(--g)">(exemple)</small></b>
+  <div class="kp"><div class="k">Solde<b>700 000 FCFA</b></div><div class="k">Revenus<b>1 000 000</b></div><div class="k">Dépenses<b style="color:#ff8a7a">300 000</b></div><div class="k">Tâches terminées<b>12 / 15</b></div></div>
+  <div class="bars"><i></i><i style="animation-delay:-.6s;height:70%"></i><i style="animation-delay:-1.2s;height:90%"></i><i style="animation-delay:-1.8s;height:60%"></i><i style="animation-delay:-2.2s"></i></div></div>
+  <div class="flot" style="top:-22px;right:-6px;transform:translateZ(70px)">🔔 Livraison : fin dans 2 jours</div>
+  <div class="flot" style="bottom:-20px;left:-14px;animation-delay:-2s">✨ Assistant : « 3 idées pour avancer »</div></div></div>
+</div>
+
+<section class="rev"><h2>Pensé pour ceux qui dirigent</h2><div class="g3"><div class="ph"><img src="photo-homme.jpg" alt="Homme d’affaires en veste" onerror="this.remove()"><div><h3>Entrepreneurs</h3><p>Suivez la rentabilité de chaque projet.</p></div></div><div class="ph"><img src="photo-femme.jpg" alt="Femme d’affaires en veste" onerror="this.remove()"><div><h3>Gestionnaires</h3><p>Gardez les budgets et les échéances sous les yeux.</p></div></div><div class="ph"><video src="assistante-reception-5s.mp4" autoplay muted loop playsinline poster="photo-femmes.jpg" aria-label="Assistante réceptionniste animée en vidéo de cinq secondes"></video><div><h3>Équipes</h3><p>Répartissez les tâches et avancez ensemble.</p></div></div></div></section>
+
+<section id="demo" class="rev"><h2>Regardez-le travailler</h2><p>La démonstration défile seule. Touchez une étape pour vous arrêter dessus. Les données sont fictives.</p>
+<div class="demo"><div id="menu"></div><div class="ecran" id="vue"></div></div></section>
+
+<section class="rev"><h2>Tout ce qu’il faut pour piloter</h2><div class="g3">
+<div class="c"><span class="ico">💰</span><h3>Finances</h3><p>Revenus, dépenses et budgets par projet, en FCFA ou en d’autres devises.</p></div>
+<div class="c"><span class="ico">📅</span><h3>Planning et rappels</h3><p>Diagramme de Gantt, échéances et alertes sur les tâches en retard.</p></div>
+<div class="c"><span class="ico">👥</span><h3>Équipes</h3><p>Voyez les tâches de chacun et leurs dates limites.</p></div>
+<div class="c"><span class="ico">🧾</span><h3>Ressources humaines</h3><p>Employés, présences, congés et suivi des salaires.</p></div>
+<div class="c"><span class="ico">💡</span><h3>Brainstorming</h3><p>Notez les idées, votez et transformez la meilleure en tâche.</p></div>
+<div class="c"><span class="ico">🤖</span><h3>Assistant IA</h3><p>Il répond, propose des idées et prépare vos projets. Vous validez avant tout changement.</p></div></div></section>
+
+<section class="rev"><h2>Commencez en trois gestes</h2><div class="g3">
+<div class="c"><h3>1. Ouvrez</h3><p>Aucune installation : votre navigateur suffit.</p></div>
+<div class="c"><h3>2. Créez un projet</h3><p>Donnez-lui un budget, une échéance et des tâches.</p></div>
+<div class="c"><h3>3. Suivez</h3><p>Le tableau de bord montre où vous en êtes.</p></div></div></section>
+
+<section class="rev"><h2>Des offres simples</h2><div class="g3">
+<div class="c"><h3>Gratuit</h3><div class="prix">0 €</div><ul><li>2 projets</li><li>Sauvegarde avec un compte</li><li>Assistant IA : 10 messages par jour</li></ul><a class="btn l" href="app.html">Commencer</a></div>
+<div class="c" style="border-color:var(--o)"><h3>Pro</h3><div class="prix">6 € <small style="font-size:16px">/ mois</small></div><ul><li>Projets illimités</li><li>Exports CSV et Excel</li><li>Assistant IA sans limite quotidienne fixée par l’application</li></ul><a class="btn" href="app.html">Passer à Pro</a></div></div></section>
+
+<section class="rev"><div class="fin"><h2>Votre prochain projet commence ici</h2><p>Essayez Manager Pro, puis dites-nous ce qu’il faut améliorer.</p><div class="row" style="justify-content:center"><a class="btn" href="app.html">Essayer maintenant</a><button class="btn l" id="share" style="font:inherit;cursor:pointer">Partager</button></div></div></section>
+<footer><a href="confidentialite.html">Confidentialité</a> · <a href="conditions.html">Conditions</a> · © 2026 Manager Pro</footer></div>
+
+<script>
+const E=[["1. Créer le projet","Boutique en ligne",[["Budget","500 000 FCFA"],["Échéance","28 février"],["Tâches","5 prévues"]]],
+["2. Répartir le travail","Qui fait quoi ?",[["Photos des produits","Awa · 8 janv."],["Fiches et prix","Merveille · 15 janv."],["Publicité","Junior · 1 févr."]]],
+["3. Suivre l’argent","Finances du projet",[["Acompte client","+ 200 000"],["Matériel","- 80 000"],["Solde","120 000 FCFA"]]],
+["4. Demander à l’assistant","« Que faire cette semaine ? »",[["Idée 1","Terminer les photos"],["Idée 2","Annoncer l’ouverture"],["Idée 3","Tester le paiement"]]]];
+const menu=document.getElementById("menu"),vue=document.getElementById("vue");let n=0,auto=true;
+E.forEach((e,i)=>{const b=document.createElement("button");b.textContent=e[0];b.onclick=()=>{auto=false;voir(i)};menu.appendChild(b)});
+function voir(i){n=i;[...menu.children].forEach((b,j)=>b.classList.toggle("on",i==j));vue.innerHTML="<h3>"+E[i][1]+"</h3>"+E[i][2].map((l,j)=>`<div class="li" style="animation-delay:${j*.3}s"><span>${l[0]}</span><b>${l[1]}</b></div>`).join("")}
+voir(0);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>auto&&voir((n+1)%E.length),3500);
+const io=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&x.target.classList.add("vu")),{threshold:.1});document.querySelectorAll(".rev").forEach(s=>io.observe(s));
+const sc=document.getElementById("scene"),rig=document.getElementById("rig");
+sc.onpointermove=e=>{if(innerWidth<801)return;const r=sc.getBoundingClientRect();rig.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*30}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*20}deg)`};
+sc.onpointerleave=()=>rig.style.transform="";
+document.querySelectorAll(".g3 .c").forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) translateY(-6px)`};c.onpointerleave=()=>c.style.transform=""});
+document.getElementById("share").onclick=async e=>{const d={title:"Manager Pro",url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);e.target.textContent="Lien copié"}}catch(x){}};
+</script></body></html>
