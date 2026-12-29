@@ -494,5 +494,34 @@ render=function(){rS();const sp=document.querySelector("#nav .sp");if(sp){const 
 setTimeout(notifier,3000);setInterval(notifier,36e5);
 /* ===== FIN DU BLOC ===== */
 
+/* ===== MANAGER PRO : ressources humaines ===== */
+let jp=iso(0);
+const rh=()=>S.hr||(S.hr={emp:[],pres:{},conges:[]});
+const ETATS=[["","Non pointé"],["P","Présent"],["R","En retard"],["A","Absent"]];
+const nomE=id=>(rh().emp.find(e=>e.id==id)||{nom:"?"}).nom;
+const enConge=(id,d)=>rh().conges.some(c=>c.eid==id&&c.ok&&c.du<=d&&c.au>=d);
+const argent=n=>(+n||0).toLocaleString("fr-FR");
+function addEmp(){const nom=$("#en").value.trim();if(!nom)return toast("Indiquez le nom.");
+ rh().emp.push({id:nid(),nom,poste:$("#ep").value.trim(),contrat:$("#ec").value,salaire:Math.max(0,+$("#es").value||0),entree:$("#ee").value,paye:""});save();render()}
+function delEmp(b,id){if(b.dataset.ok!="1"){b.dataset.ok="1";b.textContent="Confirmer le retrait";return}
+ const h=rh();h.emp=h.emp.filter(e=>e.id!=id);h.conges=h.conges.filter(c=>c.eid!=id);save();render()}
+function setJour(v){jp=v||iso(0);render()}
+function pointer(id,v){const h=rh();(h.pres[jp]||(h.pres[jp]={}))[id]=v;save();render()}
+function addConge(){const eid=$("#ce").value,du=$("#cd").value,au=$("#ca").value;if(!eid||!du||!au||au<du)return toast("Choisissez l’employé et des dates valides.");
+ rh().conges.push({id:nid(),eid,du,au,motif:$("#cm").value.trim(),ok:false});save();render()}
+function okConge(id){rh().conges.find(c=>c.id==id).ok=true;save();render()}
+function delConge(id){const h=rh();h.conges=h.conges.filter(c=>c.id!=id);save();render()}
+function payer(id){const e=rh().emp.find(x=>x.id==id),mois=iso(0).slice(0,7);if(!e||!e.salaire||e.paye==mois)return;
+ S.tx.push({id:nid(),label:"Salaire "+mois+" · "+e.nom,amt:e.salaire,type:"dep",pid:0,date:iso(0)});e.paye=mois;save();render();toast("Dépense ajoutée dans Finances.")}
+V.rh=()=>{const h=rh(),mois=iso(0).slice(0,7),jour=h.pres[jp]||{};
+ const nb=(id,k)=>Object.entries(h.pres).filter(([d,v])=>d.startsWith(jp.slice(0,7))&&v[id]==k).length;
+ return`<h1>Ressources humaines</h1>
+ <div class="card"><b>Ajouter un employé</b><div class="row"><input id="en" placeholder="Nom complet"><input id="ep" placeholder="Poste"><select id="ec" aria-label="Contrat"><option>CDI</option><option>CDD</option><option>Stage</option><option>Journalier</option></select><input id="es" type="number" min="0" placeholder="Salaire mensuel"><label for="ee">Embauche</label><input id="ee" type="date" style="width:auto"><button class="b" onclick="addEmp()">Ajouter</button></div></div>
+ <div class="card"><div class="row"><b>Employés et présences (${h.emp.length})</b><input type="date" value="${E(jp)}" onchange="setJour(this.value)" aria-label="Jour de pointage" style="width:auto"></div>${h.emp.map(e=>`<div class="row" style="margin:10px 0"><span style="flex:1;min-width:180px"><b>${E(e.nom)}</b><br><span class="mt">${E([e.poste,e.contrat,argent(e.salaire)].filter(Boolean).join(" · "))} · ce mois : ${nb(e.id,"A")} absence(s), ${nb(e.id,"R")} retard(s)</span></span>${enConge(e.id,jp)?"<span>En congé</span>":`<select aria-label="Présence" style="width:auto" onchange="pointer(${Q(e.id)},this.value)">${opt(ETATS,jour[e.id]||"")}</select>`}${e.paye==mois?"<span>Payé ce mois</span>":`<button class="g" onclick="payer(${Q(e.id)})">Payer le salaire</button>`}<button class="g d" onclick="delEmp(this,${Q(e.id)})">Retirer</button></div>`).join("")||`<p class="mt">Aucun employé.</p>`}</div>
+ <div class="card"><b>Congés</b><div class="row"><select id="ce" aria-label="Employé">${opt(h.emp.map(e=>[e.id,e.nom]),"")}</select><input id="cd" type="date" aria-label="Du" style="width:auto"><input id="ca" type="date" aria-label="Au" style="width:auto"><input id="cm" placeholder="Motif"><button class="b" onclick="addConge()">Demander</button></div>${h.conges.map(c=>`<div class="row" style="margin:8px 0"><span style="flex:1">${E(nomE(c.eid))} · ${fd(c.du)} au ${fd(c.au)}${c.motif?" · "+E(c.motif):""} · <b>${c.ok?"Approuvé":"En attente"}</b></span>${c.ok?"":`<button class="g" onclick="okConge(${Q(c.id)})">Approuver</button>`}<button class="g d" onclick="delConge(${Q(c.id)})">Supprimer</button></div>`).join("")}</div>`};
+const rRH=render;
+render=function(){rRH();const sp=document.querySelector("#nav .sp");if(sp){const b=document.createElement("button");b.textContent="RH";b.className=view=="rh"?"on":"";b.onclick=()=>go("rh");sp.before(b)}};
+/* ===== FIN DU BLOC ===== */
+
 render();
 </script></body></html>
