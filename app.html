@@ -545,4 +545,16 @@ render=function(){rRH();const sp=document.querySelector("#nav .sp");if(sp){const
 /* ===== FIN DU BLOC ===== */
 
 render();
+/* ===== MANAGER PRO : avis des utilisateurs ===== */
+(function(){if(!sb)return;
+ const d=document.createElement("dialog");d.style.cssText="width:min(380px,92vw);border:1px solid var(--bd);border-radius:14px;padding:20px;background:var(--sf);color:var(--tx)";
+ d.innerHTML='<h2 style="margin-top:0">Votre avis</h2><label for="av-n">Note</label><select id="av-n" style="width:100%"><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Bien</option><option value="3">★★★ Moyen</option><option value="2">★★ Faible</option><option value="1">★ Mauvais</option></select><textarea id="av-t" maxlength="1000" placeholder="Ce qui vous plaît, ce qu’il faut améliorer" aria-label="Commentaire" style="width:100%;min-height:90px;margin:10px 0"></textarea><div class="row"><button class="b">Envoyer</button><button class="g">Fermer</button></div>';
+ document.body.appendChild(d);const[env,fer]=d.querySelectorAll("button");fer.onclick=()=>d.close();
+ env.onclick=async()=>{env.disabled=true;const r=await sb.from("avis").insert({note:+d.querySelector("#av-n").value,commentaire:d.querySelector("#av-t").value.trim()});env.disabled=false;
+  if(r.error)return toast("Envoi impossible. Réessayez plus tard.");d.querySelector("#av-t").value="";d.close();toast("Merci pour votre avis !")};
+ const prev=render;render=function(){prev();const sp=document.querySelector("#nav .sp");if(sp){const b=document.createElement("button");b.textContent="Donner mon avis";b.onclick=()=>USER?d.showModal():authUI("Connectez-vous pour donner votre avis.","in");sp.before(b)}};
+ render();
+})();
+/* ===== FIN DU BLOC ===== */
+
 </script></body></html>
