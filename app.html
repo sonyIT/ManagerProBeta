@@ -99,6 +99,10 @@ button.b{background:linear-gradient(120deg,#1d46ad,#244fc0);box-shadow:0 5px 15p
 @media(max-width:760px){nav{background:linear-gradient(90deg,#081226,#102b63);border-top:1px solid #ffffff16}nav button{font-size:12px;padding:8px 10px}main{padding:18px 13px 100px}.kp{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.k{padding:12px}.k b{font-size:20px}.card{padding:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 </style>
+<style>/* MP_MOTION : carte éclairée */
+.k,.card{background-image:radial-gradient(240px circle at var(--x,-300px) var(--y,-300px),#4f7cff24,transparent 70%)}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 </head><body>
 <div class="app"><nav id="nav"></nav><main id="main"></main></div>
 <div id="modal"></div><div id="toast"></div>
@@ -557,4 +561,13 @@ render();
 })();
 /* ===== FIN DU BLOC ===== */
 
-</script></body></html>
+</script><script>/* MP_MOTION */
+addEventListener("load",()=>{
+ document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".k,.card");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")},{passive:true});
+ if(!window.gsap||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ let vue;const anime=()=>gsap.from("#main h1, #main .k, #main .card",{opacity:0,y:18,duration:.45,stagger:.05,ease:"power2.out",clearProps:"opacity,transform"});
+ const avant=render;render=function(){avant();if(view!==vue){vue=view;anime()}};
+ vue=view;anime();
+});
+</script>
+</body></html>
